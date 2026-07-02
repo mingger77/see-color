@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>See Color — CSS 颜色可视化</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>See Color</h1>
+    <span class="header-subtitle">CSS 命名颜色参考</span>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" title="切换明暗主题">暗色</button>
+      <button class="help-btn" id="helpBtn" title="帮助说明">?</button>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <aside class="left-panel">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="搜索颜色名称或 hex 值…" autocomplete="off">
+      </div>
+      <nav id="colorList" class="color-list"></nav>
+      <div class="color-editor">
+        <button class="editor-toggle" id="editorToggle">See more color</button>
+        <div class="editor-body" id="editorBody">
+          <div class="editor-field">
+            <label>HEX</label>
+            <input type="text" id="hexInput" placeholder="#RRGGBB" autocomplete="off">
+          </div>
+          <div class="editor-field">
+            <label>RGB</label>
+            <input type="text" id="rgbInput" placeholder="R, G, B" autocomplete="off">
+          </div>
+          <div class="editor-field">
+            <label>HSL</label>
+            <input type="text" id="hslInput" placeholder="H, S%, L%" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="right-panel">
+      <div class="color-display" id="colorDisplay">
+        <div class="color-square" id="colorSquare">
+          <span class="placeholder-text">点击左侧颜色查看</span>
+        </div>
+      </div>
+      <div class="color-info" id="colorInfo">
+        <h2 class="color-name" id="colorName">—</h2>
+        <div class="color-codes">
+          <div class="code-row"><span class="code-label">Hex</span><code id="hexValue">—</code><button class="copy-btn" id="copyBtn" title="复制 Hex">复制</button></div>
+          <div class="code-row"><span class="code-label">RGB</span><code id="rgbValue">—</code></div>
+          <div class="code-row"><span class="code-label">HSL</span><code id="hslValue">—</code></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">authored by mingger77</footer>
+
+  <!-- Help Modal -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2>See Color</h2>
+      <p class="modal-subtitle">CSS 颜色可视化参考工具</p>
+      <div class="modal-section">
+        <h3>功能</h3>
+        <p>以可视化方式展示全部 CSS 命名颜色。左侧按色相分组排列所有颜色，点击任一颜色名称，右侧即实时显示该颜色及其色彩代码。</p>
+      </div>
+      <div class="modal-section">
+        <h3>用法</h3>
+        <p>点击左侧颜色名称查看对应颜色。也可使用搜索栏快速定位颜色，或点击「See more color」输入自定义颜色代码来预览。</p>
+      </div>
+      <div class="modal-section">
+        <h3>颜色代码说明</h3>
+        <dl>
+          <dt>HEX</dt>
+          <dd>十六进制颜色码，<code>#RRGGBB</code> 格式。RR（红）、GG（绿）、BB（蓝）各取值范围 <code>00</code>–<code>FF</code>（0–255）。例如 <code>#FF0000</code> 表示纯红色。</dd>
+          <dt>RGB</dt>
+          <dd>红绿蓝三原色光混合模型，<code>rgb(R, G, B)</code>。各颜色通道取值范围 0–255。例如 <code>rgb(255, 0, 0)</code> 表示纯红色。</dd>
+          <dt>HSL</dt>
+          <dd>色相-饱和度-亮度模型，<code>hsl(H, S%, L%)</code>。H（色相）0–360 度对应色环角度，S（饱和度）0–100% 控制色彩浓度，L（亮度）0–100% 控制明暗程度。</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
